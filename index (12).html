@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoZone - Auto Parts &amp; Accessories</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">AutoZone</a>
+  <button id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#shop">Shop</a><a href="#account">Account</a>
+    <a href="#login">Login</a><a href="#about">About</a><a href="#contact">Contact</a>
+    <a href="#cart">Cart (<span id="count">0</span>)</a>
+  </nav>
+</header>
+<main>
+  <section id="home" class="page">
+    <div class="hero">
+      <h1>The right part for your ride</h1>
+      <p>Pick your vehicle and see only what fits.</p>
+      <form id="vehicleForm">
+        <select id="heroVehicle" aria-label="Vehicle model"></select>
+        <button>Find parts</button>
+      </form>
+    </div>
+    <h2>Categories</h2><div id="cats" class="cats"></div>
+    <h2>Deals</h2><div id="deals" class="grid"></div>
+    <h2>Featured products</h2><div id="featured" class="grid"></div>
+  </section>
+
+  <section id="shop" class="page">
+    <h2>All parts</h2>
+    <form id="filters" class="filters">
+      <input id="search" type="search" placeholder="Search parts" aria-label="Search parts">
+      <select id="fCat" aria-label="Category"></select>
+      <select id="fBrand" aria-label="Brand"></select>
+      <select id="fVehicle" aria-label="Vehicle"></select>
+      <label>Max price <output id="priceOut"></output><input id="fPrice" type="range" min="200" max="8000" step="100" value="8000"></label>
+      <button type="reset">Clear filters</button>
+    </form>
+    <div id="list" class="grid"></div>
+  </section>
+
+  <section id="product" class="page"></section>
+  <section id="cart" class="page"></section>
+
+  <section id="checkout" class="page">
+    <h2>Checkout</h2>
+    <div class="split">
+      <form id="checkoutForm" class="stack">
+        <input name="name" placeholder="Full name" required>
+        <input name="phone" placeholder="10-digit phone" pattern="[0-9]{10}" required>
+        <textarea name="address" placeholder="Shipping address" required></textarea>
+        <input name="pin" placeholder="PIN code" pattern="[0-9]{6}" required>
+        <select name="payment" aria-label="Payment method">
+          <option>UPI (demo)</option><option>Card (demo)</option><option>Cash on delivery</option>
+        </select>
+        <p>This is a demo. No money is charged and no card details are collected.</p>
+        <button>Place order</button>
+      </form>
+      <div id="summary" class="box"></div>
+    </div>
+  </section>
+
+  <section id="account" class="page"></section>
+
+  <section id="login" class="page">
+    <h2>Login or register</h2>
+    <form id="loginForm" class="stack">
+      <input name="name" placeholder="Name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password (6+ characters)" minlength="6" required>
+      <button>Continue</button>
+    </form>
+  </section>
+
+  <section id="about" class="page">
+    <h2>About us</h2>
+    <p>AutoZone began with a simple problem: buying a part that does not fit wastes a weekend.</p>
+    <h3>Our mission</h3><p>Make every part easy to find and easy to check against your vehicle.</p>
+    <h3>Our team</h3><p>Moksha S, web developer.</p>
+  </section>
+
+  <section id="contact" class="page">
+    <h2>Contact us</h2>
+    <div class="split">
+      <form id="contactForm" class="stack">
+        <input placeholder="Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message" required></textarea>
+        <button>Send message</button>
+      </form>
+      <div class="box"><p>Anna Salai, Chennai (sample address)</p><p>+91 00000 00000</p><p>support@example.com</p></div>
+    </div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<footer>AutoZone · Internship demo project</footer>
+<script src="script.js"></script>
+</body>
+</html>
